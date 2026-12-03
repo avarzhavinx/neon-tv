@@ -1,15 +1,21 @@
 # NEON TV
 
-NEON TV is a personal, always-on "television station" that turns a folder of
-local video files into a real broadcast channel. It schedules episodes of
-TV shows and films into a continuous linear stream — with dayparts, bumpers,
-interstitials, a live HLS feed, a phone remote control and Chromecast support —
-and serves a retro-styled web portal to watch it in a browser.
+NEON TV is a self-hosted retro TV channel for a local video library. It
+schedules shows and films into a continuous broadcast with dayparts, bumpers
+and interstitials. Watch in the Russian-language web portal, tune in over HLS
+or control Chromecast playback from a paired phone.
 
-This is a home project: it plays the owner's own local media library and never
-streams anything from the internet.
+## Screenshots
 
----
+The demo uses a temporary catalogue of fictional shows and four 10-second
+FFmpeg test clips. The screenshots show the live player, programme guide and
+channel control panel.
+
+![Live TV player with an FFmpeg test pattern and the upcoming schedule](docs/screenshots/tv.png)
+
+![Programme guide showing upcoming episodes of Neon Nights and Retro Hour](docs/screenshots/programme.png)
+
+![Channel control panel showing the approved demo library and rotation settings](docs/screenshots/control.png)
 
 ## Features
 
@@ -22,14 +28,14 @@ streams anything from the internet.
 - **Feature films.** A separate "Cinema" section schedules movies, including
   holiday and Friday-evening film slots.
 - **Live HLS stream.** `GET /live/neon.m3u8` exposes the current programme as a
-  standards-compliant HLS playlist, so any TV, phone or Chromecast can tune in
-  from the local network.
+  standards-compliant HLS playlist for compatible devices when LAN access is
+  enabled.
 - **Phone remote.** A paired web remote shows what is on now and next, controls
   volume, and steers playback to a Chromecast. Pairing uses a short PIN and a
   session that lasts 30 days.
 - **On-the-fly transcoding.** FFmpeg transcodes and caches H.264/AAC MP4 files,
   normalises loudness to a target LUFS, handles external audio tracks and
-  subtitles, and pre-warms the next item in the queue.
+  subtitles, and prepares upcoming videos in advance.
 - **Interstitials and filler.** Gaps are filled with idents, music clips and a
   retro VHS archive, including a New Year's countdown.
 - **Editorial metadata.** Hand-written descriptions, aliases and artwork for
@@ -51,7 +57,7 @@ an HTTP server out of cooperating managers:
   `schedule.mjs` is a pure, deterministic function that maps a point in time to
   the episode currently airing.
 - `lib/transcoder.mjs` — FFmpeg transcode queue with an LRU cache.
-- `lib/playout.mjs` — warms up the next items so playback never stalls.
+- `lib/playout.mjs` — prepares upcoming videos ahead of playback.
 - `lib/interstitial-*.mjs` — schedules and renders bumpers, idents and clips.
 - `lib/live-hls.mjs` — packages the current programme as HLS.
 - `lib/cast-*.mjs` — Chromecast discovery and control.
@@ -59,8 +65,7 @@ an HTTP server out of cooperating managers:
 - `lib/state-backup.mjs` — periodic snapshots of library/channel state.
 - `public/` — the web front end (vanilla JavaScript, no framework or build step).
 
-The tests are pure `node:test` suites that exercise each module with temporary
-fixture libraries, so no media or network access is required to run them.
+The `node:test` suite uses temporary fixture libraries and loopback HTTP servers.
 
 ## Tech stack
 
@@ -69,25 +74,18 @@ fixture libraries, so no media or network access is required to run them.
 - **`node:test`** for the test suite.
 - **Vanilla JavaScript** for the front end.
 
-## Getting started
+## Quick start
 
 1. Install Node.js 20+ and FFmpeg/FFprobe.
 2. Copy the example configuration and edit it:
 
-   ```
-   copy config.example.json config.json
+   ```powershell
+   Copy-Item config.example.json config.json
    ```
 
-3. Point `config.json` at your media:
-
-   ```json
-   {
-     "library": "D:\\Media\\Shows",
-     "filmLibrary": "D:\\Media\\Films",
-     "ffmpeg": "C:\\path\\to\\ffmpeg.exe",
-     "ffprobe": "C:\\path\\to\\ffprobe.exe"
-   }
-   ```
+3. Set `library` and `filmLibrary` to your own media directories. Review
+   `libraryExtraRoots` and set `ffmpeg` and `ffprobe` to the installed
+   executables. The example configuration binds to loopback by default.
 
 4. Start the station:
 
@@ -95,8 +93,16 @@ fixture libraries, so no media or network access is required to run them.
    npm start
    ```
 
-5. Open `http://127.0.0.1:8787` in a browser. The library is scanned on the
-   first run; episodes appear in the programme once they are indexed.
+5. Open the URL printed by the server. In `/control`, wait for the scans to
+   confirm that the files are stable, approve the ready shows, and add them
+   to the channel plan.
+
+The scanner matches series and films against the built-in catalogue. Use the
+release overrides below to recognize alternate names for catalogue entries.
+
+Set `port` in `config.json` or override it with `NEON_PORT`. Use
+`NEON_STATE_ROOT` and `NEON_CACHE_DIR` to put runtime state and transcodes
+in separate directories.
 
 ### Local release overrides
 
@@ -128,8 +134,10 @@ npm test
 
 The suite uses only `node:test`, so no `npm install` is needed.
 
-## Notes
+## Built with AI assistance
 
-NEON TV is a personal home project. It schedules and plays the owner's own
-local media library over the local network; it does not download, host or
-distribute media, and it contains no links to any external content source.
+AI coding agents wrote much of the code under the author's direction.
+
+## License
+
+[MIT](LICENSE)
