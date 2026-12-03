@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244d85">
+  <meta name="description" content="Полная программа NEON TV на ближайшие 7 дней.">
+  <title>Телепрограмма :: NEON TV</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/programme.css">
+<link rel="stylesheet" href="/festive.css"></head>
+<body class="inner-page" data-page="programme">
+  <a class="skip-link" href="#programme-content">К программе передач</a>
+  <div class="site">
+    <div data-portal-header></div>
+    <main class="portal-main programme-main" id="programme-content">
+      <section class="programme-intro" aria-labelledby="programme-title">
+        <div>
+          <p class="programme-kicker">NEON TV <span>·</span> ТЕЛЕГИД</p>
+          <h1 id="programme-title">Программа передач</h1>
+          <p class="programme-lead">У каждой истории — своё время. Расписание обновляется вместе с эфиром.</p>
+        </div>
+        <a class="programme-air" href="/">▶ К эфиру</a>
+      </section>
+
+      <div id="programme-status" class="programme-status" role="status" aria-live="polite" aria-atomic="true">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="programme-status-text">Загружаем телепрограмму…</span>
+        <button id="programme-retry" class="programme-retry" type="button" hidden>Повторить</button>
+      </div>
+
+      <section class="programme-live" aria-label="Сейчас и дальше">
+        <article class="live-chip live-chip-now" id="now-chip" aria-live="off">
+          <div class="chip-heading"><span class="on-air-dot" aria-hidden="true"></span><span id="now-label">СЕЙЧАС В ЭФИРЕ</span><time id="now-clock">--:--</time></div>
+          <strong id="now-show">Ожидаем расписание</strong>
+          <span id="now-episode" class="chip-episode">Текущая передача появится после загрузки</span>
+          <div class="programme-progress" id="live-progress" role="progressbar" aria-label="Ход текущей серии" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          <span id="live-remaining" class="chip-footnote">До конца серии — —</span>
+        </article>
+        <article class="live-chip live-chip-next" id="next-chip" aria-live="off">
+          <div class="chip-heading"><span class="next-mark" aria-hidden="true">››</span><span>СЛЕДОМ</span><time id="next-clock">--:--</time></div>
+          <strong id="next-show">Скоро в эфире</strong>
+          <span id="next-episode" class="chip-episode">Здесь появится следующая серия</span>
+          <span id="next-block" class="chip-footnote">NEON TV · программа на 7 дней</span>
+        </article>
+      </section>
+
+      <section class="programme-browser" aria-label="Фильтры программы">
+        <div class="programme-browser-top">
+          <div class="programme-date-filter">
+            <span class="filter-label">День эфира</span>
+            <div id="programme-dates" class="date-buttons" role="group" aria-label="Выбрать дату программы"></div>
+          </div>
+          <div class="programme-actions">
+            <button id="programme-today" class="chrome-button" type="button">Сейчас в эфире</button>
+            <a class="chrome-button chrome-link" href="/#air" data-watch-live>К&nbsp;эфиру</a>
+            <button id="programme-refresh" class="chrome-button refresh-button" type="button"><span aria-hidden="true">↻</span> Обновить</button>
+          </div>
+        </div>
+        <div class="programme-browser-bottom">
+          <label class="show-filter" for="show-filter">
+            <span>Передача</span>
+            <select id="show-filter" name="show" aria-label="Передача">
+              <option value="">Все шоу</option>
+            </select>
+          </label>
+          <button id="programme-favourites" class="chrome-button favourites-filter" type="button" aria-pressed="false">☆ Избранное</button>
+          <div class="density-switch" role="group" aria-label="Плотность списка">
+            <button type="button" data-density="detailed" aria-pressed="true">Подробно</button>
+            <button type="button" data-density="compact" aria-pressed="false">Компактно</button>
+          </div>
+          <p class="programme-range" id="programme-range">Границы программы появятся после загрузки данных</p>
+        </div>
+      </section>
+
+      <div class="programme-layout">
+        <section class="programme-schedule-box" aria-labelledby="schedule-heading">
+          <div class="schedule-heading">
+            <div>
+              <p class="section-eyebrow">РАСПИСАНИЕ</p>
+              <h2 id="schedule-heading">Ближайшие передачи</h2>
+            </div>
+            <span class="schedule-zone" id="programme-zone">Europe/Rome</span>
+          </div>
+          <p id="programme-missing-airing" class="programme-anchor-note" role="status" hidden>Этот показ уже прошёл или его время изменилось. Здесь актуальная программа.</p>
+          <div id="programme-empty" class="programme-empty" hidden>
+            <strong>На эту дату передач не найдено</strong>
+            <span>Выбери другой день или сбрось фильтр шоу.</span>
+            <a id="programme-empty-collection" class="programme-empty-link" href="/collection">Открыть коллекцию и выбрать любимые шоу</a>
+            <button id="clear-show-filter" type="button" class="text-button">Показать все шоу</button>
+          </div>
+          <div id="programme-list" class="programme-list" data-density="detailed" aria-live="off" aria-busy="true"></div>
+        </section>
+
+        <aside class="programme-aside">
+          <section class="programme-side-box" aria-labelledby="dayparts-heading">
+            <div class="side-heading"><span class="side-icon" aria-hidden="true">24</span><div><p class="section-eyebrow">ПО РИТМУ ДНЯ</p><h2 id="dayparts-heading">Сетка эфира</h2></div></div>
+            <div class="programme-tabs" role="group" aria-label="Тип дня">
+              <button id="weekdays" type="button" aria-pressed="true">Будни</button>
+              <button id="weekends" type="button" aria-pressed="false">Выходные</button>
+            </div>
+            <p id="daypart-date" class="schedule-note"></p>
+            <div id="daypart-list" class="daypart-list"></div>
+            <p class="schedule-note">От старта первой серии до конца последней по Europe/Rome.</p>
+          </section>
+
+          <section class="programme-side-box programme-rules" aria-labelledby="rules-heading">
+            <div class="side-heading"><span class="side-icon side-icon-gold" aria-hidden="true">✦</span><div><p class="section-eyebrow">ПРАВИЛА ВОЛНЫ</p><h2 id="rules-heading">Наша программа</h2></div></div>
+            <ul>
+              <li><b>Старт и переходы.</b> Серии начинаются на 5-минутных отметках Europe/Rome. До следующего старта идёт заставка.</li>
+              <li><b>Полные серии.</b> Серия доигрывает целиком, даже если заканчивается примерно на 10 минут позже границы блока.</li>
+              <li><b>Чередование.</b> Внутри блока серии одного шоу не идут подряд, если в блоке есть другие шоу.</li>
+              <li><b>Дневные пределы.</b> Для шоу с каталогом меньше 30 серий в эфир выходит до 4 серий за местный день, для остальных — до 6. «По ту сторону изгороди» — до 1 серии.</li>
+              <li><b>Небольшие каталоги.</b> После финала сериал возвращается к первой серии в другой день. Такой повтор возможен не чаще раза в 7 суток.</li>
+              <li><b>Порядок серий.</b> «Сплетница» — сезоны 2–3, Sailor Moon — сезон 1, Totally Spies — последовательно, с продолжением текущего порядка.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <div data-portal-footer></div>
+  </div>
+  <script type="module" src="/portal.js"></script><script type="module" src="/festive.js"></script>
+  
+</body>
+</html>

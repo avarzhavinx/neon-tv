@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "private": true,
+  "name": "neon-tv",
+  "scripts": {
+    "start": "node server.mjs",
+    "cast": "node scripts/cast-neon-tv.mjs",
+    "test": "node --test test/*.test.mjs",
+    "index": "node scan.mjs"
+  },
+  "version": "8.0.0"
+}

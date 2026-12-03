@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244d85">
+  <meta name="description" content="Кино NEON TV: фильмы в эфире и скоро на экране.">
+  <title>Кино :: NEON TV</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/cinema.css">
+  <link rel="stylesheet" href="/festive.css">
+</head>
+<body class="inner-page" data-page="cinema">
+  <a class="skip-link" href="#cinema-content">Перейти к киноу</a>
+  <div class="site">
+    <div data-portal-header></div>
+    <main class="portal-main cinema-main" id="cinema-content">
+      <section class="cinema-intro" aria-labelledby="cinema-title">
+        <div>
+          <h1 id="cinema-title">Кино</h1>
+          <p class="cinema-lead">Выбирай историю для вечера. Фильмы выходят в эфир целиком, по расписанию.</p>
+        </div>
+        <a class="cinema-air" href="/#air">▶ К эфиру</a>
+      </section>
+      <div id="cinema-status" class="cinema-status" role="status" aria-live="polite"><span class="cinema-status-dot" aria-hidden="true"></span><span id="cinema-status-text">Загружаем кино…</span><button id="cinema-retry" type="button" hidden>Повторить</button></div>
+      <section class="cinema-airing" aria-label="Фильмы в эфире и скоро в эфире">
+        <article class="cinema-airing-card cinema-airing-card--current"><div class="cinema-airing-card__top"><span class="cinema-live-dot" aria-hidden="true"></span><span>СЕЙЧАС В ЭФИРЕ</span><time id="film-current-time">--:--</time></div><div class="cinema-airing-card__body"><div class="cinema-mini-poster" id="film-current-poster" aria-hidden="true">NEON<br><b>КИНО</b></div><div><p class="cinema-type-badge">КИНО</p><h2 id="film-current-title">Ожидаем расписание</h2><p id="film-current-detail">Текущий фильм появится после загрузки</p><div id="film-current-progress" class="cinema-progress" role="progressbar" aria-label="Ход фильма" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><small id="film-current-remaining">До конца фильма — —</small></div></div></article>
+        <article class="cinema-airing-card cinema-airing-card--next"><div class="cinema-airing-card__top"><span aria-hidden="true">››</span><span>СКОРО В ЭФИРЕ</span><time id="film-next-time">--:--</time></div><div class="cinema-airing-card__body"><div class="cinema-mini-poster" id="film-next-poster" aria-hidden="true">NEON<br><b>КИНО</b></div><div><p class="cinema-type-badge">КИНО</p><h2 id="film-next-title">Скоро в эфире</h2><p id="film-next-detail">Здесь появится следующий фильм</p><small id="film-next-duration">Кино NEON TV</small></div></div></article>
+      </section>
+      <section class="cinema-schedule" aria-labelledby="cinema-schedule-title"><div class="cinema-schedule-heading"><div><p class="cinema-kicker">ТЕЛЕГИД</p><h2 id="cinema-schedule-title">Ближайшие показы</h2></div><a href="/programme">Вся программа&nbsp; →</a></div><div id="cinema-schedule-list" class="cinema-schedule-list" aria-live="polite"><p>Расписание появится после загрузки.</p></div></section>
+      <section class="cinema-section" aria-labelledby="cinema-catalogue-title"><div class="cinema-section-heading"><div><p class="cinema-kicker">КОЛЛЕКЦИЯ</p><h2 id="cinema-catalogue-title">Фильмы NEON TV</h2></div><span id="cinema-count" class="cinema-count">—</span></div><div id="cinema-grid" class="cinema-grid" aria-live="polite" aria-busy="true"></div><div id="cinema-empty" class="cinema-empty" hidden><strong>Фильмы скоро появятся</strong><span>Кино откроется, когда фильмы будут готовы к эфиру.</span><a href="/control">Настроить медиатеку →</a></div></section>
+    </main>
+    <div data-portal-footer></div>
+  </div>
+  <script type="module" src="/portal.js"></script><script type="module" src="/festive.js"></script>
+</body>
+</html>

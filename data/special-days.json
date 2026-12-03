@@ -1,0 +1,68 @@
+{
+  "ramp": [
+    { "from": 1, "to": 10, "every": 3, "hours": [18] },
+    { "from": 11, "to": 19, "every": 1, "hours": [18] },
+    { "from": 20, "to": 23, "every": 1, "hours": [14, 18, 21] }
+  ],
+  "days": [
+    {
+      "id": "christmas-eve", "date": "12-24", "title": "Сочельник",
+      "description": "Под вечер — «Один дома», потом праздничные выпуски и кино к чаю.",
+      "blocks": [{ "from": 17, "to": 22, "hours": [17, 18, 19, 20] }],
+      "films": [{ "at": "16:00", "ids": ["film-home-alone"] }, { "at": "20:40", "ids": ["film-the-holiday", "film-family-stone"] }]
+    },
+    {
+      "id": "christmas", "date": "12-25", "title": "Рождество",
+      "description": "Утром — мультики, днём и вечером — кино, а ночью заглянем к Джеку Скеллингтону.",
+      "blocks": [{ "from": 6, "to": 11, "hours": [7, 8, 9, 10], "shows": ["pokemon", "hey-arnold", "sailor-moon", "cardcaptor-sakura", "totally-spies"] }],
+      "films": [{ "at": "14:30", "ids": ["film-home-alone-2"] }, { "at": "20:00", "ids": ["film-love-actually", "film-tokyo-godfathers"] }, { "at": "23:30", "ids": ["film-nightmare-before-christmas"] }]
+    },
+    {
+      "id": "new-year-eve", "date": "12-31", "title": "Новогодняя ночь",
+      "description": "Наряжаем ёлку с любимыми героями, смотрим кино и встречаем Новый год по Риму.",
+      "blocks": [{ "from": 15, "to": 21, "hours": [15, 16, 17, 20] }],
+      "films": [{ "at": "18:35", "ids": ["film-bridget-jones-diary"] }, { "endsBy": "23:55", "ids": ["film-love-actually"] }],
+      "countdown": { "from": "23:55", "midnight": "24:00", "to": "24:05" }
+    },
+    {
+      "id": "new-year-day", "date": "01-01", "title": "Новогоднее утро",
+      "description": "Чаю налили? Мультмарафон уже на нашей волне.",
+      "blocks": [
+        { "from": 0, "to": 2, "hours": [0] },
+        { "from": 6, "to": 12, "hours": [7, 8, 9, 10, 11], "shows": ["pokemon", "hey-arnold", "sailor-moon", "cardcaptor-sakura", "totally-spies"] }
+      ]
+    },
+    {
+      "id": "orthodox-eve", "date": "01-06", "title": "Рождество по старому стилю",
+      "description": "Уютный вечер праздничных серий и «Токийских крёстных отцов».",
+      "blocks": [{ "from": 17, "to": 22, "hours": [17, 18, 19] }],
+      "films": [{ "at": "20:30", "ids": ["film-tokyo-godfathers"] }]
+    },
+    {
+      "id": "orthodox-christmas", "date": "01-07", "title": "Рождество по старому стилю",
+      "description": "Праздничные выпуски снова в программе.",
+      "blocks": [{ "from": 17, "to": 21, "hours": [18] }]
+    },
+    {
+      "id": "old-new-year", "date": "01-13", "title": "Старый Новый год",
+      "description": "Убираем гирлянду после ещё пары любимых праздничных выпусков.",
+      "blocks": [{ "from": 17, "to": 22, "hours": [18, 20] }]
+    },
+    {
+      "id": "satoshi-kon", "date": "2027-02-20", "through": "2027-02-26", "title": "Неделя Сатоси Кона",
+      "description": "Токио в кадре и один очень странный ночной гость.",
+      "blocks": [{ "from": 23, "to": 24, "shows": ["paranoia-agent"] }],
+      "films": [{ "date": "2027-02-20", "at": "20:45", "ids": ["film-tokyo-godfathers"] }]
+    },
+    {
+      "id": "twin-peaks-night", "date": "2027-02-27", "title": "Марафон Твин Пикс",
+      "description": "Кофе покрепче. После одиннадцати снова едем в Твин Пикс.",
+      "blocks": [{ "from": 23, "to": 24, "shows": ["twin-peaks"] }]
+    },
+    {
+      "id": "twin-peaks-night", "date": "2027-02-28", "title": "Марафон Твин Пикс",
+      "description": "Кофе покрепче. Ночь в Твин Пикс продолжается.",
+      "blocks": [{ "from": 0, "to": 2, "shows": ["twin-peaks"] }]
+    }
+  ]
+}

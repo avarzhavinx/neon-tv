@@ -1,0 +1,29 @@
+{
+  "audioTrackOrders": [
+    {
+      "pattern": "(?:^|/)Example\\.Series\\.S01E\\d{2}\\.1080p\\.mkv$",
+      "flags": "i",
+      "languages": ["rus", "eng"]
+    }
+  ],
+  "mislabeledEnglishReleases": [
+    {
+      "pattern": "(?:^|/)Fictional\\.Show\\.S01E\\d{2}\\.mkv$",
+      "flags": "i"
+    }
+  ],
+  "filmEnglishSidecars": {
+    "film-example-movie": {
+      "video": "Example.Movie.1999.Rip.avi",
+      "audio": "Example.Movie.1999.Rip.Original.Eng.ac3"
+    }
+  },
+  "releaseNames": {
+    "Example.Movie.1999.Rip": "film-example-movie"
+  },
+  "transliteratedAliases": {
+    "film-example-movie": ["Primer Filma"]
+  },
+  "pokemonRelease": null,
+  "verifiedMediaSeeds": []
+}

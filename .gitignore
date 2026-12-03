@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Personal / local configuration (copy config.example.json to config.json)
+config.json
+
+# Local per-release metadata (copy release-overrides.example.json to release-overrides.json)
+data/release-overrides.json
+
+# Runtime state and data generated from the local media library
+data/catalogue.json
+data/catalogue.json.bak
+data/channel.json
+data/library.json
+data/state.json
+data/verified-media.json
+data/airings.jsonl
+
+# Logs, locks, live/transcode scratch and cache
+data/logs/
+data/live/
+data/server.pid
+data/neon.lock
+data/cast-state.json
+data/remote-auth.json
+data/remote-auth.json.tmp
+data/loudness.json
+data/filler-retro.json
+data/*.tmp
+data/*.bak
+
+# Transcode cache lives outside the repo by default
+/work/neon-tv-cache/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

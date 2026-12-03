@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#244d85">
+  <meta name="description" content="Шоу и его программа на NEON TV.">
+  <title>Шоу — NEON TV</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/show.css">
+<link rel="stylesheet" href="/festive.css"></head>
+<body class="inner-page" data-page="show">
+  <a class="skip-link" href="#show-details">К информации о шоу</a>
+  <div class="site">
+    <div data-portal-header></div>
+    <main class="portal-main show-page" id="main-content">
+      <nav class="show-breadcrumb" aria-label="Вы здесь"><a href="/">NEON TV</a><span aria-hidden="true">›</span><a href="/collection">Коллекция</a><span aria-hidden="true">›</span><span id="show-breadcrumb-title">Загрузка…</span></nav>
+      <section class="show-hero box" id="show-details" aria-labelledby="show-title">
+        <div class="show-hero__visual" id="show-visual" aria-label="Кадр из шоу">
+          <span class="show-hero__fallback" id="show-mark" aria-hidden="true">NEON</span>
+          <img id="show-cover" alt="Кадр из шоу" width="960" height="650" fetchpriority="high" decoding="async">
+          <span class="show-hero__channel">NEON TV <b>ARCHIVE</b></span>
+          <span class="show-hero__issue" id="show-issue">00 / 10</span>
+        </div>
+        <div class="show-hero__copy">
+          <p class="show-eyebrow"><span id="show-type">КОЛЛЕКЦИЯ NEON TV</span><span aria-hidden="true">✦</span><span id="show-mood">СВОЯ ВОЛНА</span></p>
+          <h1 id="show-title">Загружаем шоу…</h1>
+          <p id="show-aliases" class="show-aliases"></p>
+          <p id="show-tagline" class="show-tagline"></p>
+          <p id="show-description" class="show-description">Получаем описание и актуальную программу.</p>
+          <p id="show-why" class="show-why" hidden></p>
+          <p id="show-editorial-facts" class="show-aliases" hidden></p>
+          <div class="show-hero__actions">
+            <a id="show-live-cta" class="show-cta show-cta--gold" href="/#air" data-watch-live>К эфиру</a>
+            <a id="show-program-link" class="show-cta show-cta--light" href="/programme">Ближайшие показы&nbsp; ↗</a>
+            <button id="show-favorite" class="show-favorite" type="button" aria-pressed="false">☆ <span>В избранное</span></button>
+          </div>
+          <p class="show-live-disclaimer"><span aria-hidden="true">◷</span> Это прямой эфир: найди время показа и включай канал.</p>
+        </div>
+      </section>
+
+      <section class="show-facts" aria-label="Сводка по шоу">
+        <article class="show-fact box"><span class="show-fact__icon" aria-hidden="true">▣</span><div><p>ВИДЕО В МЕДИАТЕКЕ</p><strong id="show-ready-count">—</strong><span id="show-ready-note">сверяем медиатеку</span></div></article>
+        <article class="show-fact box"><span class="show-fact__icon" aria-hidden="true">▤</span><div><p>СЕЗОНЫ В АРХИВЕ</p><strong id="show-season-count">—</strong><span>по доступным видео</span></div></article>
+        <article class="show-fact show-fact--live box"><span class="show-fact__icon" aria-hidden="true">●</span><div><p>ПОЛОЖЕНИЕ В ЭФИРЕ</p><strong id="show-air-state">Проверяем…</strong><span id="show-air-detail">Обновление каждые 30 секунд</span></div></article>
+      </section>
+
+      <section class="show-schedule box" aria-labelledby="show-schedule-title">
+        <div class="show-section-head"><div><p class="show-kicker">24 ЧАСА НА ОДНОЙ ВОЛНЕ</p><h2 id="show-schedule-title">В ближайшей программе</h2></div><a id="show-all-program" href="/programme">Вся телепрограмма →</a></div>
+        <div id="show-current" class="show-current" hidden></div>
+        <div id="show-upcoming" class="show-upcoming" aria-live="polite"></div>
+        <p id="show-no-airings" class="show-muted" hidden>Показов этого шоу в ближайшие 24 часа нет. Загляни позже в программу канала.</p>
+      </section>
+
+      <section class="show-episodes box" aria-labelledby="show-episodes-title">
+        <div class="show-section-head show-section-head--episodes"><div><p class="show-kicker">ПОРЯДОК ЭФИРА</p><h2 id="show-episodes-title">Видео в медиатеке</h2></div><span id="show-episode-total" class="show-total">Сверяем список…</span></div>
+        <div class="show-episode-tools">
+          <label class="show-season-label" for="episode-season">Сезон
+            <select id="episode-season"><option value="">Все сезоны</option></select>
+          </label>
+          <label class="show-episode-search" for="episode-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Найти видео</span><input id="episode-search" type="search" placeholder="Поиск по названию видео" autocomplete="off"></label>
+        </div>
+        <div id="show-episodes-loading" class="show-episode-state" role="status">Загружаем список серий…</div>
+        <div id="show-episodes-error" class="show-episode-state show-episode-state--error" role="alert" hidden><span id="show-episodes-error-text">Не удалось загрузить список.</span><button id="show-episodes-retry" class="show-small-button" type="button">Повторить</button></div>
+        <div id="show-episodes-empty" class="show-episode-state" role="status" hidden>Серии по такому запросу не найдены.</div>
+        <ol id="show-episode-list" class="show-episode-list" aria-live="polite" aria-busy="true"></ol>
+        <nav id="show-pagination" class="show-pagination" aria-label="Страницы серий" hidden>
+          <button id="episode-prev" class="show-small-button" type="button">← Назад</button>
+          <span id="episode-page-label" aria-live="polite">Страница 1</span>
+          <button id="episode-next" class="show-small-button" type="button">Дальше →</button>
+        </nav>
+      </section>
+
+      <aside class="show-bottom-links box">
+        <a href="/collection">← Все шоу коллекции</a>
+        <span aria-hidden="true">·</span>
+        <a href="/">К прямому эфиру NEON TV&nbsp; →</a>
+      </aside>
+
+      <section id="show-page-error" class="show-page-error box" role="alert" hidden>
+        <span class="show-page-error__icon" aria-hidden="true">!</span>
+        <div><h2>Не удалось загрузить сведения</h2><p id="show-page-error-text">Проверь соединение и попробуй ещё раз.</p></div>
+        <button id="show-page-retry" class="show-small-button" type="button">Повторить</button>
+      </section>
+    </main>
+    <div data-portal-footer></div>
+  </div>
+  <script type="module" src="/portal.js"></script><script type="module" src="/festive.js"></script>
+</body>
+</html>

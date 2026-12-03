@@ -1,0 +1,22 @@
+[
+  { "show": "happy-together", "season": 1, "episode": 26, "title": "Здравствуй, Гена, Новый год!", "theme": "newyear", "confidence": "verified" },
+  { "show": "happy-together", "season": 1, "episode": 65, "title": "Нам не страшен Новый год", "theme": "newyear", "confidence": "verified" },
+  { "show": "happy-together", "season": 2, "episode": 131, "title": "Новый год подкрался незаметно", "theme": "newyear", "confidence": "verified" },
+  { "show": "over-garden-wall", "season": 1, "episode": 7, "title": "Звон колокольчика", "theme": "winter", "confidence": "likely" },
+  { "show": "over-garden-wall", "season": 1, "episode": 8, "title": "Дети в лесу", "theme": "winter", "confidence": "likely" },
+  { "show": "over-garden-wall", "season": 1, "episode": 10, "title": "Неизведанное", "theme": "winter", "confidence": "likely" },
+  { "show": "hey-arnold", "season": 1, "episode": 20, "title": "Рождество Арнольда", "theme": "christmas", "confidence": "likely" },
+  { "show": "hey-arnold", "season": 3, "episode": 16, "title": "День благодарения Арнольда", "theme": "thanksgiving-skip", "confidence": "likely" },
+  { "show": "pokemon", "season": 1, "episode": 39, "title": "Праздничная Джинкс", "theme": "christmas", "confidence": "verified" },
+  { "show": "pokemon", "season": 1, "episode": 40, "title": "Снежный плен", "theme": "winter", "confidence": "verified" },
+  { "show": "gossip-girl", "season": 1, "episode": 11, "title": "Римские каникулы", "theme": "christmas", "confidence": "verified" },
+  { "show": "gossip-girl", "season": 2, "episode": 12, "title": "Снежный бал", "theme": "winter", "confidence": "likely" },
+  { "show": "ugly-betty", "season": 1, "episode": 4, "title": "Сани Фей", "theme": "christmas", "confidence": "likely" },
+  { "show": "ugly-betty", "season": 1, "episode": 10, "title": "Искусственный снег", "theme": "christmas", "confidence": "likely" },
+  { "show": "daria", "season": 3, "episode": 3, "title": "Каникулы праздников", "theme": "christmas", "confidence": "likely" },
+  { "show": "totally-spies", "season": 3, "episode": 14, "title": "Злобная ГЛЭДИС", "theme": "christmas", "confidence": "verified" },
+  { "show": "totally-spies", "season": 5, "episode": 23, "title": "Хо-хо-хо… нет!", "theme": "christmas", "confidence": "verified" },
+  { "show": "sailor-moon", "season": 1, "episode": 38, "title": "Снег, горы и дружба", "theme": "winter", "confidence": "verified" },
+  { "show": "sailor-moon", "season": 2, "episode": 32, "title": "Венера: Минако в роли медсестры", "theme": "christmas", "confidence": "verified" },
+  { "show": "cardcaptor-sakura", "season": 1, "episode": 35, "title": "Чудесное Рождество Сакуры", "theme": "christmas", "confidence": "verified" }
+]

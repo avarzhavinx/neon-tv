@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#244d85">
+  <meta name="description" content="Коллекция NEON TV: десять любимых аниме, мультсериалов и историй.">
+  <title>Коллекция шоу — NEON TV</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/collection.css">
+<link rel="stylesheet" href="/festive.css"></head>
+<body class="inner-page" data-page="collection">
+  <a class="skip-link" href="#collection-grid">К коллекции шоу</a>
+  <div class="site">
+    <div data-portal-header></div>
+    <main class="portal-main collection-page" id="main-content">
+      <section class="collection-hero box" aria-labelledby="collection-title">
+        <div class="collection-hero__copy">
+          <p class="collection-eyebrow"><span aria-hidden="true">✦</span> АРХИВ NEON TV · 19 ИСТОРИЙ</p>
+          <h1 id="collection-title">Коллекция</h1>
+          <p class="collection-lede">Собери свою волну: от утренней анимации до историй, которые хочется смотреть вечером.</p>
+          <div class="collection-hero__links">
+            <a class="collection-button collection-button--gold" href="/">● К прямому эфиру</a>
+            <a class="collection-text-link" href="/programme">Открыть программу передач&nbsp; ↗</a>
+          </div>
+        </div>
+        <div class="collection-hero__art" aria-hidden="true">
+          <span class="collection-hero__orbit collection-hero__orbit--one"></span>
+          <span class="collection-hero__orbit collection-hero__orbit--two"></span>
+          <span class="collection-hero__art-star">✦</span>
+          <span class="collection-hero__art-label">ON AIR<br><b>NEON</b><small>TV · 24/7</small></span>
+          <span class="collection-hero__art-number">19</span>
+        </div>
+      </section>
+
+      <section class="collection-tools box" aria-label="Поиск и фильтры коллекции">
+        <div class="collection-tools__top">
+          <div>
+            <p class="collection-kicker">КАТАЛОГ ЭФИРА</p>
+            <h2 class="box-title collection-section-title">Выбери свою историю</h2>
+          </div>
+          <p class="collection-live-note"><span class="collection-live-dot" aria-hidden="true"></span><span id="collection-live-label">Сверяем сетку эфира…</span></p>
+        </div>
+        <div class="collection-search-wrap">
+          <label class="collection-search" for="collection-search">
+            <span class="collection-search__icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Найти шоу</span>
+            <input id="collection-search" type="search" autocomplete="off" placeholder="Название на русском или English title" aria-describedby="collection-search-help">
+            <button id="collection-search-clear" class="collection-search__clear" type="button" aria-label="Очистить поиск" hidden>×</button>
+          </label>
+          <span id="collection-search-help" class="collection-search-help">Например: «Сплетница», Gossip Girl, NANA</span>
+        </div>
+        <div class="collection-filters" role="group" aria-label="Фильтровать по жанру">
+          <button class="collection-filter is-active" type="button" data-filter="all" aria-pressed="true">Все шоу <span data-filter-count="all">19</span></button>
+          <button class="collection-filter" type="button" data-filter="anime" aria-pressed="false">Аниме <span data-filter-count="anime">8</span></button>
+          <button class="collection-filter" type="button" data-filter="cartoons" aria-pressed="false">Мультсериалы <span data-filter-count="cartoons">4</span></button>
+          <button class="collection-filter" type="button" data-filter="series" aria-pressed="false">Сериалы <span data-filter-count="series">7</span></button>
+          <button class="collection-filter" type="button" data-filter="favorites" aria-pressed="false">★ Избранное <span data-filter-count="favorites">0</span></button>
+        </div>
+        <div class="collection-results-line">
+          <p id="collection-result-count" role="status" aria-live="polite">Показываем 19 историй</p>
+          <a id="collection-favourite-guide" href="/programme?filter=favourites" hidden>Когда смотреть избранное →</a>
+          <span id="collection-status-summary">Загрузка статуса эфира…</span>
+        </div>
+      </section>
+
+      <section id="collection-grid" class="collection-grid" aria-label="Шоу NEON TV" aria-live="polite" aria-busy="true"></section>
+
+      <section id="collection-loading" class="collection-message box" role="status">
+        <span class="collection-message__icon" aria-hidden="true">✦</span>
+        <div><h2>Настраиваем волну</h2><p>Загружаем свежий статус медиатеки и программу.</p></div>
+      </section>
+      <section id="collection-error" class="collection-message collection-message--error box" role="alert" hidden>
+        <span class="collection-message__icon" aria-hidden="true">!</span>
+        <div><h2>Не удалось обновить данные</h2><p id="collection-error-text">Проверь соединение и попробуй ещё раз.</p></div>
+        <button id="collection-retry" class="collection-button" type="button">Повторить</button>
+      </section>
+      <section id="collection-empty" class="collection-message collection-message--empty box" role="status" hidden>
+        <span class="collection-message__icon" aria-hidden="true">⌕</span>
+        <div><h2>Пока ничего не найдено</h2><p>Попробуй другое название или выбери другой фильтр.</p></div>
+        <button id="collection-reset" class="collection-button" type="button">Сбросить поиск</button>
+      </section>
+
+      <aside class="collection-footnote box" aria-label="Как устроена коллекция">
+        <span class="collection-footnote__seal" aria-hidden="true">NEON<br>TV</span>
+        <p><strong>Одна волна — разные настроения.</strong> Готовность шоу обновляется из медиатеки, а прямой эфир идёт по расписанию канала.</p>
+        <a href="/programme">Посмотреть ближайшие показы&nbsp; →</a>
+      </aside>
+    </main>
+    <div data-portal-footer></div>
+  </div>
+  <script type="module" src="/portal.js"></script><script type="module" src="/festive.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#244d85">
+  <meta name="description" content="NEON TV — домашний телевизионный портал с прямым эфиром, программой передач и знакомыми историями.">
+  <title>NEON TV — на своей волне</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/festive.css"></head>
+<body id="top" class="home-page" data-page="home">
+  <a class="skip-link" href="#home-main">Перейти к содержимому страницы</a>
+  <div class="site">
+    <div data-portal-header></div>
+    <main id="home-main" class="portal-main home-main" data-view="home">
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-hero__copy">
+          <p class="home-eyebrow"><span aria-hidden="true">✦</span> ЛИЧНЫЙ КАНАЛ · NEON TV</p>
+          <h1 id="home-title">Домой к Букиным.<br><span>Счастливы вместе.</span></h1>
+          <p class="home-hero__lede">Уют старого телевизора, знакомые герои и собственная программа — эфир идёт своим чередом, а ты выбираешь, где присоединиться.</p>
+          <div class="home-hero__actions">
+            <a class="portal-primary" href="/#air" data-watch-live>▶ Смотреть эфир</a>
+            <a class="portal-secondary" href="/collection">Вся коллекция</a>
+          </div>
+          <div class="home-feature-switch" id="home-feature-switch" aria-label="Анонсы канала"></div>
+          <div class="home-station-note" role="status" aria-live="polite">
+            <span class="home-station-note__seal" aria-hidden="true">NEON<br>TV</span>
+            <p id="home-station-note">Подключаем актуальный сигнал и программу передач…</p>
+          </div>
+        </div>
+        <a class="home-feature" href="/shows/happy-together" aria-label="Открыть страницу сериала Счастливы вместе">
+          <div class="home-feature__frame">
+            <img src="/art/happy-together.jpg" alt="Кадр из сериала «Счастливы вместе»" width="640" height="360" fetchpriority="high" decoding="async">
+            <span class="home-feature__tag">ИЗ КОЛЛЕКЦИИ NEON TV</span>
+            <span class="home-feature__corner" aria-hidden="true">✦</span>
+          </div>
+          <span class="home-feature__caption"><span><small>ДОМАШНЯЯ КОМЕДИЯ</small><strong>Счастливы вместе</strong></span><span class="home-feature__arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </section>
+      <aside class="home-specials" id="home-specials" aria-label="Спецэфир" hidden></aside>
+
+      <section class="home-section box" aria-labelledby="home-next-title">
+        <div class="home-section-head">
+          <div><p class="home-kicker">БЛИЖАЙШАЯ ПРОГРАММА</p><h2 id="home-next-title">Дальше на NEON TV</h2></div>
+          <a class="home-section-link" href="/programme">Вся программа&nbsp; →</a>
+        </div>
+        <div id="home-next-list" class="home-next-list" aria-live="polite" aria-busy="true">
+          <p class="home-loading" role="status">Получаем актуальное расписание…</p>
+        </div>
+      </section>
+
+      <section class="home-section box" aria-labelledby="home-tonight-title">
+        <div class="home-section-head">
+          <div><p class="home-kicker">ИЗБРАННОЕ В ЭФИРЕ</p><h2 id="home-tonight-title">Мои показы</h2></div>
+          <a class="home-section-link" href="/programme?filter=favourites">Все показы любимых&nbsp; →</a>
+        </div>
+        <div id="home-tonight-grid" class="home-tonight-grid" aria-label="Ближайшие показы избранных шоу" aria-live="polite" aria-busy="true">
+          <p class="home-loading" role="status">Сверяем любимые шоу с программой…</p>
+        </div>
+        <p class="home-section-note">Ближайшие эфиры из избранного на следующие 24 часа.</p>
+      </section>
+
+      <section class="home-section home-stories box" aria-labelledby="home-shows-title">
+        <div class="home-section-head">
+          <div><p class="home-kicker">АРХИВ ИСТОРИЙ</p><h2 id="home-shows-title">Что посмотреть</h2></div>
+          <a class="home-section-link" href="/collection">Поиск и избранное&nbsp; →</a>
+        </div>
+        <p class="home-stories__intro">Мультсериалы, аниме и знакомые сериалы собраны на одной волне. Открой страницу шоу, чтобы увидеть готовые видео и ближайшие показы.</p>
+        <div id="home-shows" class="home-shows" aria-label="Шоу из коллекции NEON TV" aria-live="polite" aria-busy="true">
+          <p class="home-loading" role="status">Подготавливаем подборку…</p>
+        </div>
+        <p id="home-collection-note" class="home-section-note" role="status" hidden></p>
+      </section>
+
+      <aside class="home-note box" aria-label="О программе NEON TV">
+        <span class="home-note__mark" aria-hidden="true">24<br><small>ЧАСА</small></span>
+        <p><strong>Эфир продолжается по расписанию.</strong> Все передачи идут целиком; следующую историю можно заранее найти в программе.</p>
+        <a href="/programme">Перейти к расписанию&nbsp; →</a>
+      </aside>
+    </main>
+    <div data-portal-footer></div>
+  </div>
+  <script type="module" src="/portal.js"></script><script type="module" src="/festive.js"></script>
+</body>
+</html>

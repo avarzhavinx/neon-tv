@@ -1,0 +1,94 @@
+/* NEON TV festive layer: a pure decoration overlay.
+   Everything is scoped to html.festive, absolutely/fixed positioned and pointer-events:none.
+   Nothing here changes the size, colour, font or spacing of an existing element
+   (position:relative below is only an anchor for pseudo-elements and never moves anything). */
+
+.fst-snow,.fst-garland,.fst-hat,.fst-count,.fst-badge{display:none}
+html.festive .fst-snow,html.festive .fst-garland,html.festive .fst-hat,html.festive .fst-count,html.festive .fst-badge{display:block}
+.fst-toggle{display:none}
+html.festive-available .fst-toggle{display:block}
+
+/* 1. snowfall canvas (clears the player picture itself, see festive.js) */
+.fst-snow{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:800;pointer-events:none}
+
+/* anchors */
+html.festive .portal-masthead,html.festive .portal-navigation,html.festive .portal-now,html.festive .portal-footer,
+html.festive .box-title,html.festive .home-section-head,html.festive .schedule-heading,html.festive .side-heading,
+html.festive .portal-wordmark span{position:relative}
+
+/* 2. garland along the bottom edge of the header */
+html.festive .fst-garland{position:absolute;left:0;right:0;bottom:-1px;height:18px;z-index:3;pointer-events:none;overflow:hidden}
+.fst-garland i{position:absolute;inset:0;background-repeat:repeat-x;background-position:0 0;background-size:120px 18px}
+.fst-garland i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Cpath d='M0 1.5Q15 8 30 1.5T60 1.5T90 1.5T120 1.5' fill='none' stroke='%230c1f33' stroke-width='1.4'/%3E%3Cg%3E%3Ccircle cx='15' cy='11' r='6.5' fill='%23ff3b30' opacity='.28'/%3E%3Crect x='13.4' y='4.2' width='3.2' height='3' fill='%230c1f33'/%3E%3Cellipse cx='15' cy='10.6' rx='3.3' ry='4.2' fill='%23ff4a3d' stroke='%23a3140f' stroke-width='.6'/%3E%3Cellipse cx='13.9' cy='9' rx='1' ry='1.5' fill='%23fff' opacity='.65'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='75' cy='11' r='6.5' fill='%2344e05a' opacity='.28'/%3E%3Crect x='73.4' y='4.2' width='3.2' height='3' fill='%230c1f33'/%3E%3Cellipse cx='75' cy='10.6' rx='3.3' ry='4.2' fill='%2338d04f' stroke='%231a7a2a' stroke-width='.6'/%3E%3Cellipse cx='73.9' cy='9' rx='1' ry='1.5' fill='%23fff' opacity='.65'/%3E%3C/g%3E%3C/svg%3E")}
+.fst-garland i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18'%3E%3Cg%3E%3Ccircle cx='45' cy='11' r='6.5' fill='%23ffd23a' opacity='.32'/%3E%3Crect x='43.4' y='4.2' width='3.2' height='3' fill='%230c1f33'/%3E%3Cellipse cx='45' cy='10.6' rx='3.3' ry='4.2' fill='%23ffd83d' stroke='%23b8860b' stroke-width='.6'/%3E%3Cellipse cx='43.9' cy='9' rx='1' ry='1.5' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='105' cy='11' r='6.5' fill='%2352a8ff' opacity='.3'/%3E%3Crect x='103.4' y='4.2' width='3.2' height='3' fill='%230c1f33'/%3E%3Cellipse cx='105' cy='10.6' rx='3.3' ry='4.2' fill='%234aa3ff' stroke='%231c5aa8' stroke-width='.6'/%3E%3Cellipse cx='103.9' cy='9' rx='1' ry='1.5' fill='%23fff' opacity='.65'/%3E%3C/g%3E%3C/svg%3E")}
+html.festive .fst-garland i:nth-child(1){animation:fst-blink-a 2.4s ease-in-out infinite}
+html.festive .fst-garland i:nth-child(2){animation:fst-blink-b 2.4s ease-in-out infinite}
+@keyframes fst-blink-a{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes fst-blink-b{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* 3. snow caps on the header, the tab row and panel title bars */
+html.festive .portal-masthead::before,html.festive .portal-navigation::before,
+html.festive .box-title::after,html.festive .home-section-head::before,html.festive .schedule-heading::before,html.festive .side-heading::before{
+  content:'';position:absolute;left:8px;right:8px;top:-5px;height:8px;z-index:4;pointer-events:none;
+  background:
+    radial-gradient(ellipse 15px 6px at 14px 100%,#fff 96%,transparent),
+    radial-gradient(ellipse 22px 8px at 44px 100%,#fff 96%,transparent),
+    radial-gradient(ellipse 12px 5px at 71px 100%,#f4f9ff 96%,transparent),
+    radial-gradient(ellipse 19px 7px at 100px 100%,#fff 96%,transparent),
+    linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat;
+  background-size:120px 8px,120px 8px,120px 8px,120px 8px,100% 2px;
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,no-repeat;
+  filter:drop-shadow(0 1px 0 rgba(120,150,190,.55));
+}
+html.festive .portal-masthead::before{top:-6px;height:9px;left:0;right:0}
+html.festive .portal-navigation::before{top:-4px}
+
+/* 4. Santa hat on the gold TV badge */
+html.festive .fst-hat{position:absolute;left:-12px;top:-21px;width:38px;height:32px;z-index:5;pointer-events:none;transform:rotate(-4deg);filter:drop-shadow(1px 2px 0 rgba(21,46,73,.55))}
+
+/* 5. countdown inside the yellow on-air strip: absolute, in the free space left of the clock */
+html.festive .fst-count{position:absolute;right:215px;top:50%;margin-top:-10px;height:20px;padding:0 9px;z-index:2;pointer-events:none;white-space:nowrap;
+  font:700 10px/18px Tahoma,Verdana,sans-serif;color:#8a1f1a;letter-spacing:.2px;
+  background:linear-gradient(#fff,#fde9e4 55%,#f7d2c9);border:1px solid #d9a79b;border-radius:10px;box-shadow:inset 0 1px #fff,0 1px 2px #6a3f1e22}
+html.festive .fst-count b{font:700 10px/18px 'Courier New',monospace;color:#1f6a35;letter-spacing:.5px}
+@media(max-width:1000px){html.festive .fst-count{display:none}}
+
+/* 6. glossy New Year badge beside the footer badges */
+html.festive .fst-badge{position:absolute;right:18px;top:-12px;height:22px;padding:0 14px;z-index:2;pointer-events:none;white-space:nowrap;overflow:visible;
+  font:900 italic 10px/20px Arial,sans-serif;letter-spacing:.5px;color:#fff2b8;text-shadow:0 1px #6e0b12;
+  background:linear-gradient(#ff6a5c 0,#d62a2a 48%,#a11018 52%,#c9222b 100%);border:1px solid #f2cf72;border-radius:11px;
+  box-shadow:inset 0 1px #ffc6bd,inset 0 -2px 3px #7d0a10,0 0 0 1px #8a1018,0 2px 4px #4a0a1055}
+html.festive .fst-badge::before{content:'';position:absolute;left:6px;right:6px;top:1px;height:8px;border-radius:8px 8px 20px 20px;background:linear-gradient(#ffffff80,#ffffff10)}
+html.festive .fst-badge s{position:absolute;text-decoration:none;color:#ffe27a;font:12px/1 Arial,sans-serif;text-shadow:0 0 4px #fff;pointer-events:none}
+html.festive .fst-badge s:nth-child(1){left:-6px;top:-5px;animation:fst-spark 2.2s ease-in-out infinite}
+html.festive .fst-badge s:nth-child(2){right:-5px;top:-6px;animation:fst-spark 2.2s ease-in-out .7s infinite}
+html.festive .fst-badge s:nth-child(3){right:30%;bottom:-6px;font-size:9px;animation:fst-spark 2.2s ease-in-out 1.3s infinite}
+@keyframes fst-spark{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@media(max-width:900px){html.festive .fst-badge{display:none}}
+
+/* 7. frosty ornaments on the outer corners of the player frame (never over the picture) */
+html.festive .tv-player:not(.is-docked)::before{
+  content:'';position:absolute;inset:-13px;z-index:-1;pointer-events:none;
+  background-repeat:no-repeat;
+  background-image:var(--fst-corner-tl),var(--fst-corner-tr),var(--fst-corner-bl),var(--fst-corner-br);
+  background-position:0 0,100% 0,0 100%,100% 100%;background-size:26px 26px;
+}
+html.festive{
+  --fst-corner-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg stroke='%23fff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M3 3L22 22M3 22L22 3M12.5 1V24M1 12.5H24'/%3E%3Cpath d='M9 4l3.5 3 3.5-3M9 21l3.5-3 3.5 3M4 9l3 3.5L4 16M21 9l-3 3.5 3 3.5' stroke-width='1.2'/%3E%3C/g%3E%3Ccircle cx='12.5' cy='12.5' r='2.4' fill='%23fff'/%3E%3Ccircle cx='12.5' cy='12.5' r='11' fill='%23bfe0ff' opacity='.28'/%3E%3C/svg%3E");
+  --fst-corner-tr:var(--fst-corner-tl);--fst-corner-bl:var(--fst-corner-tl);--fst-corner-br:var(--fst-corner-tl);
+}
+
+/* 8. toggle */
+.fst-toggle{position:fixed;left:10px;bottom:10px;z-index:1000;margin:0;padding:3px 9px 3px 7px;min-height:0;
+  font:700 10px/16px Tahoma,Verdana,sans-serif;color:#1d4a7c;cursor:pointer;
+  background:linear-gradient(#fff,#e3edf8 50%,#c3d4e7 52%,#e9f1fa);border:1px solid #6f8fb3;border-radius:11px;
+  box-shadow:inset 0 1px #fff,0 1px 3px #0a1e3a66;opacity:.86}
+.fst-toggle:hover,.fst-toggle:focus-visible{opacity:1;color:#0f3563}
+.fst-toggle[aria-pressed="true"]{background:linear-gradient(#e9f7ff,#bfe0f7 50%,#9ccaec 52%,#cfeafb);border-color:#4f86b8}
+
+/* reduced motion: no blinking, no sparkle animation */
+@media(prefers-reduced-motion:reduce){
+  html.festive .fst-garland i,html.festive .fst-badge s{animation:none!important}
+  html.festive .fst-badge s{opacity:.9;transform:none}
+}
+@media print{.fst-snow,.fst-toggle{display:none!important}}

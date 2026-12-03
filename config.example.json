@@ -1,0 +1,50 @@
+{
+  "library": "D:\\Media\\Shows",
+  "libraryExtraRoots": [
+    "D:\\Media\\Incoming"
+  ],
+  "filmLibrary": "D:\\Media\\Films",
+  "ffmpeg": "C:\\Program Files\\ffmpeg\\bin\\ffmpeg.exe",
+  "ffprobe": "C:\\Program Files\\ffmpeg\\bin\\ffprobe.exe",
+  "audioNormalization": {
+    "enabled": true,
+    "targetLufs": -16,
+    "truePeak": -1.5
+  },
+  "port": 8787,
+  "lan": {
+    "enabled": false,
+    "bind": "127.0.0.1",
+    "allowlist": [
+      "192.0.2.0/24",
+      "198.51.100.0/24"
+    ]
+  },
+  "timeZone": "Europe/Rome",
+  "torrents": {
+    "enabled": false,
+    "url": "http://127.0.0.1:8080",
+    "username": "",
+    "passwordEnv": "NEON_QBT_PASSWORD"
+  },
+  "filler": {
+    "enabled": false,
+    "clipsRoot": "D:\\Media\\Clips",
+    "minGapSeconds": 3,
+    "shortGapSeconds": 8,
+    "promoFromGapSeconds": 45,
+    "nightStartHour": 23,
+    "nightEndHour": 6,
+    "nightMusicMinSeconds": 180,
+    "nightMusicMaxSeconds": 300
+  },
+  "airMonitor": {
+    "enabled": true,
+    "intervalHours": 3
+  },
+  "backup": {
+    "enabled": false,
+    "dir": "D:\\Media\\neon-backups",
+    "keep": 14
+  }
+}

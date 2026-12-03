@@ -1,0 +1,51 @@
+.stats-main{background:#eef3f9}
+.stats-sheet{max-width:980px;margin:0 auto;background:#fff;border:1px solid #aab9c8;box-shadow:0 3px 14px #314b641c;color:#253f5c}
+.stats-mast{padding:16px 20px;border-bottom:3px double #345e88;background:linear-gradient(#fff,#f2f6fb)}
+.stats-mast-top{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #b9c7d5;padding-bottom:8px;color:#627b94;font:9px 'Courier New',monospace;letter-spacing:1px}
+.stats-mast h1{margin:12px 0 3px;font:900 34px/.95 Georgia,serif;color:#274f79}
+.stats-mast p{margin:4px 0 0;color:#708198;font:italic 12px Georgia,serif}
+.stats-status{margin:14px 16px 0;padding:9px 12px;background:#fff2d0;border:1px solid #d2b376;color:#72572e;font-size:11px}
+.stats-big-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:15px 16px 4px}
+.stats-card{padding:12px 12px 10px;border:1px solid #c8d5e3;background:linear-gradient(160deg,#fff,#edf3f9);box-shadow:inset 0 1px #fff;text-align:center}
+.stats-card strong{display:block;font:700 27px/1 'Trebuchet MS',Arial,sans-serif;color:#315a83;letter-spacing:.5px}
+.stats-card span{display:block;margin-top:6px;font:bold 10px Tahoma,sans-serif;color:#55708f}
+.stats-card small{display:block;margin-top:3px;font-size:9px;color:#8396ab}
+.stats-banner{margin:14px 16px;padding:13px 15px;border:1px solid #c7a763;background:linear-gradient(100deg,#fff4d2,#fff9e9);color:#6b5127}
+.stats-banner h2{margin:0 0 4px;font:700 15px 'Trebuchet MS',Arial,sans-serif;color:#7a5c20}
+.stats-banner p{margin:0;font-size:10px;color:#8d7440}
+.stats-history-line{margin:9px 0 0;font-size:13px}
+.stats-history-line a{font-weight:700;color:#315a83;text-decoration:none}
+.stats-history-line a:hover{text-decoration:underline}
+.stats-history-line time{margin-left:9px;font:10px 'Courier New',monospace;color:#a08249}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
+.stats-box{border:1px solid #b9cadd;background:#f6f9fc;padding:12px 13px;min-width:0}
+.stats-box-wide{grid-column:1 / -1}
+.stats-box h2{margin:0 0 3px;font:700 14px 'Trebuchet MS',Arial,sans-serif;color:#335c89}
+.stats-hint{margin:0 0 9px;font-size:9px;color:#8396ab}
+.stats-list{display:flex;flex-direction:column;gap:5px}
+.stats-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;font-size:11px}
+.stats-row>a{color:#315a83;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.stats-row>a:hover{text-decoration:underline;color:#aa752c}
+.stats-row>b{font:11px 'Courier New',monospace;color:#53708e;white-space:nowrap}
+.stats-rank{grid-template-columns:18px minmax(0,1fr) auto}
+.stats-rank>i{display:grid;place-items:center;width:18px;height:18px;background:linear-gradient(#e7eef6,#cbd8e6);border:1px solid #9eafc2;color:#365a83;font:bold 10px 'Trebuchet MS',Arial,sans-serif;font-style:normal}
+.stats-bar{display:block;height:7px;background:#e1e9f2;border:1px solid #c6d3e1;overflow:hidden;margin-top:4px}
+.stats-bar i{display:block;height:100%;background:linear-gradient(90deg,#6f9bc5,#2d5c8e)}
+.stats-bars .stats-row{grid-template-columns:minmax(0,1fr) 54px;align-items:start}
+.stats-bars .stats-row>a{font-weight:400;font-size:10px}
+.stats-split{display:flex;height:16px;border:1px solid #c6d3e1;background:#eef2f7;overflow:hidden;margin-top:9px}
+.stats-split i{display:block;background:linear-gradient(180deg,#7db088,#4f845a)}
+.stats-marathon-line{margin:6px 0 0;font-size:12px}
+.stats-marathon-line a{font-weight:700;color:#315a83;text-decoration:none}
+.stats-marathon-line a:hover{text-decoration:underline}
+.stats-empty{color:#9aacbd;font-size:10px}
+.stats-footer{margin:0 16px 16px;padding:9px;border-top:1px dotted #b9c8da;color:#8396ab;font:9px Tahoma,sans-serif;text-align:center}
+@media(max-width:760px){
+  .stats-big-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats-grid{grid-template-columns:1fr}
+  .stats-box-wide{grid-column:auto}
+}
+@media(max-width:430px){
+  .stats-big-cards{grid-template-columns:1fr 1fr}
+  .stats-card strong{font-size:22px}
+}

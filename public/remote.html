@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18375d"><title>Пульт NEON TV</title><link rel="stylesheet" href="/remote.css"></head>
+<body>
+<main class="remote-shell">
+  <header class="remote-head"><div class="wordmark">NEON<span>TV</span></div><div><b>ДОМАШНИЙ ЭФИР</b><small>ПУЛЬТ УПРАВЛЕНИЯ</small></div><i>LAN</i></header>
+  <section class="screen" aria-live="polite"><div class="screen-top"><span>КАНАЛ 01</span><span id="signal">НЕТ СВЯЗИ</span></div><p class="eyebrow">СЕЙЧАС В ЭФИРЕ</p><h1 id="current">Подключи пульт</h1><p id="episode" class="episode">Код подключения показан на компьютере с NEON TV</p><div class="screen-divider"></div><p class="eyebrow">ДАЛЕЕ В ПРОГРАММЕ</p><strong id="next">—</strong></section>
+  <p id="message" class="global-message" role="status">Подключись по домашнему Wi-Fi или Tailscale.</p>
+  <section id="pair-panel" class="panel"><label for="pin">Код с экрана компьютера</label><div class="pair-row"><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" aria-label="Шестизначный PIN"><button id="pair" type="button">Подключить</button></div></section>
+  <section id="controls" class="panel controls" hidden><div class="cast-row"><span id="device">Chromecast не выбран</span><button id="cast" type="button" aria-pressed="false">Включить эфир</button></div><div class="volume-row"><button data-volume="down" type="button" aria-label="Тише">−</button><span>ГРОМКОСТЬ</span><button data-volume="mute" type="button" aria-label="Без звука">🔊</button><button data-volume="up" type="button" aria-label="Громче">+</button></div></section>
+  <footer><span>NEON TV</span></footer>
+</main>
+<script type="module" src="/remote.js"></script>
+</body></html>
